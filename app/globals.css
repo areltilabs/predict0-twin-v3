@@ -110,3 +110,44 @@ body {
 .table-row-hover:hover {
   background: rgba(99, 102, 241, 0.05);
 }
+
+/* --- PWA Safe Areas (notch, home indicator) --- */
+.safe-area-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.safe-area-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+/* --- Mobile touch optimizations --- */
+@media (max-width: 768px) {
+  .glass-card {
+    border-radius: 0.75rem;
+  }
+
+  table {
+    font-size: 0.8125rem;
+  }
+
+  /* Larger touch targets on mobile */
+  button {
+    min-height: 44px;
+  }
+
+  /* Prevent text selection on interactive elements */
+  .tier-badge, button, nav {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  /* Horizontal scroll hint for tables */
+  .overflow-x-auto {
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .overflow-x-auto::-webkit-scrollbar {
+    display: none;
+  }
+}
